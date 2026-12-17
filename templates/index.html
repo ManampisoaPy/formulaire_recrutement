@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulaire de recrutement</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .header p {
+            font-size: 15px;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 4px rgba(99, 102, 241, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        input[type="file"] {
+            background: #f8fafc;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>Rejoignez notre équipe</h1>
+
+            <p>
+                Déposez votre candidature et participez
+                à notre processus de recrutement.
+            </p>
+
+        </div>
+
+
+        <div class="form-content">
+
+            <!-- Messages Flask -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <!-- Formulaire de candidature -->
+
+            <form
+                action="{{ url_for('envoyer') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <!-- Nom -->
+
+                <div class="form-group">
+
+                    <label for="nom">
+                        Nom <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        placeholder="Votre nom"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Prénom -->
+
+                <div class="form-group">
+
+                    <label for="prenom">
+                        Prénom <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="prenom"
+                        name="prenom"
+                        placeholder="Votre prénom"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Adresse e-mail <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemple@gmail.com"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Téléphone -->
+
+                <div class="form-group">
+
+                    <label for="telephone">
+                        Numéro de téléphone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        placeholder="Votre numéro de téléphone"
+                    >
+
+                </div>
+
+
+                <!-- Poste -->
+
+                <div class="form-group">
+
+                    <label for="poste">
+                        Poste souhaité <span class="required">*</span>
+                    </label>
+
+                    <select id="poste" name="poste" required>
+
+                        <option value="">-- Choisir un poste --</option>
+
+                        <option value="developpement">
+                            Développement informatique
+                        </option>
+
+                        <option value="marketing">
+                            Marketing numérique
+                        </option>
+
+                        <option value="communication">
+                            Communication
+                        </option>
+
+                        <option value="gestion">
+                            Gestion de projet
+                        </option>
+
+                        <option value="autre">
+                            Autre
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Présentation -->
+
+                <div class="form-group">
+
+                    <label for="presentation">
+                        Présentez-vous et expliquez votre motivation
+                    </label>
+
+                    <textarea
+                        id="presentation"
+                        name="presentation"
+                        placeholder="Parlez-nous de vous et de votre motivation..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- CV -->
+
+                <div class="form-group">
+
+                    <label for="cv">
+                        Votre CV (PDF) <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="cv"
+                        name="cv"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Photo -->
+
+                <div class="form-group">
+
+                    <label for="photo">
+                        Votre photo (JPG, JPEG ou PNG)
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photo"
+                        name="photo"
+                        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Bouton -->
+
+                <button type="submit" class="btn">
+                    Envoyer ma candidature
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="footer">
+
+            © 2026 - Formulaire de recrutement
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
